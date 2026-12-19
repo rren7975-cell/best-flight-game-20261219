@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Neon Mach — Paper Wings over the Neon Coast</title>
+<meta name="description" content="Pseudo-3D neon flight: thread ring gates over a synthwave coast, graze pylons, steal slow-mo orbs, unlock the Paper Wing. No downloads, works offline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E✈️%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Neon Mach flight game"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="hud-left">
+    <div id="hud-score">0</div>
+    <div id="hud-combo"></div>
+    <div id="hud-rings">◎ 0 rings</div>
+  </div>
+  <div id="hud-right">
+    <div id="hud-hull">♥♥♥</div>
+    <div id="hud-speed">0 km/h</div>
+    <div id="hud-charge" title="Slow-mo charge — hold SPACE"><div id="hud-charge-fill"></div><span>◷ SLOW-MO</span></div>
+  </div>
+  <button id="btn-boost" class="touch-btn" aria-label="Boost">▲<span>BOOST</span></button>
+  <button id="btn-slowmo" class="touch-btn" aria-label="Slow motion">◷<span>SLOW-MO</span></button>
+</div>
+
+<section id="title" class="overlay">
+  <div class="panel title-panel">
+    <div class="kicker">✈ PAPER WINGS OVER THE NEON COAST</div>
+    <h1 class="logo">NEON<span>MACH</span></h1>
+    <p class="tagline">Thread the rings. Graze the pylons. <b>Steal time itself.</b><br>
+    Centered rings build your combo — slow-mo orbs bend the clock.</p>
+    <button id="btn-start" class="big-btn">▶ &nbsp;TAKE OFF</button>
+    <div class="btn-row">
+      <button id="btn-hangar" class="btn">🛩 Hangar &amp; medals</button>
+      <button id="btn-help" class="btn">? How to fly</button>
+      <button id="btn-mute" class="btn">🔊 Sound on (M)</button>
+    </div>
+    <div id="title-ship" class="muted"></div>
+    <div id="title-best" class="muted"></div>
+    <div class="keys muted">←↑↓→ / WASD steer · mouse / touch drag · <b>SPACE</b> slow-mo · <b>SHIFT</b> boost · P pause</div>
+  </div>
+</section>
+
+<section id="hangar" class="overlay hidden">
+  <div class="panel wide">
+    <h2>🛩 Hangar</h2>
+    <p id="hangar-total" class="muted"></p>
+    <div id="ship-grid"></div>
+    <h3>Missions &amp; medals</h3>
+    <div id="medal-list"></div>
+    <button class="btn" data-back>← Back</button>
+  </div>
+</section>
+
+<section id="help" class="overlay hidden">
+  <div class="panel">
+    <h2>How to fly</h2>
+    <ul class="help-list">
+      <li><b>Steer</b> with arrow keys / WASD, or drag with mouse / finger. Your ship banks into turns.</li>
+      <li><b>Rings ◎</b> — fly through them. Dead-center = <b class="gold">PERFECT</b> (300 pts, bonus slow-mo charge). Gold rings pay double. Clipping the rim costs hull; missing entirely breaks your combo.</li>
+      <li><b>Combo</b> — consecutive rings raise your multiplier up to ×5. Grazing just outside a ring still pays a near-miss bonus.</li>
+      <li><b>Slow-mo ◷</b> — collect green orbs, then <b>hold SPACE</b> to dilate time to ×0.32 and thread impossible gaps.</li>
+      <li><b>Boost</b> — hold <b>SHIFT</b> for +45% speed and 1.5× ring points. Risk is the price.</li>
+      <li><b>Hazards</b> — red pylons and spiky mines cost 1 hull. You have 3 (4 in the Wedge). Brief invulnerability after each hit.</li>
+      <li><b>Progression</b> — lifetime score unlocks the Paper Wing, Sunset Wedge and Neon Phantom in the hangar. Missions award medals.</li>
+      <li><b>P</b> pause · <b>M</b> mute · <b>R / Enter</b> restart. Best score, medals and settings persist locally.</li>
+    </ul>
+    <button class="btn" data-back>← Back</button>
+  </div>
+</section>
+
+<section id="pause" class="overlay hidden">
+  <div class="panel slim">
+    <h2>⏸ Holding pattern</h2>
+    <button id="btn-resume" class="big-btn">▶ Resume</button>
+    <button id="btn-quit" class="btn">Quit to title</button>
+  </div>
+</section>
+
+<section id="over" class="overlay hidden">
+  <div class="panel">
+    <h2 id="over-title">FLIGHT LOGGED</h2>
+    <div id="over-stats"></div>
+    <div id="over-medals"></div>
+    <button id="btn-again" class="big-btn">↻ &nbsp;FLY AGAIN (R)</button>
+    <button class="btn" data-back>Title</button>
+  </div>
+</section>
+
+<noscript><p style="color:#eee;text-align:center;padding:3rem">Neon Mach needs JavaScript to take off.</p></noscript>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
